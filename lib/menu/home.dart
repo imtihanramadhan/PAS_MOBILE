@@ -18,20 +18,18 @@ class Home extends StatelessWidget {
       ),
       body: Padding(
         padding: const EdgeInsets.all(12),
-        child: ListView.separated(
+        child: ListView.builder(
           itemCount: controller.makananList.length,
-          separatorBuilder: (_, __) => const SizedBox(height: 12),
           itemBuilder: (context, index) {
-            
             final makanan = controller.makananList[index];
 
             return InkWell(
               onTap: () {
-                Get.toNamed((Routes.detail), arguments: makanan);
+                Get.toNamed(Routes.transaksi, arguments: makanan);
               },
               borderRadius: BorderRadius.circular(16),
               child: Card(
-                margin: EdgeInsets.zero,
+                margin: const EdgeInsets.only(bottom: 12),
                 elevation: 3,
                 shape: RoundedRectangleBorder(
                   borderRadius: BorderRadius.circular(16),
@@ -63,7 +61,7 @@ class Home extends StatelessWidget {
                         ),
                       ), //agar gambar memiliki sudut melengkung
                       const SizedBox(width: 12),
-                      Expanded (
+                      Expanded(
                         child: Column(
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [

@@ -7,15 +7,13 @@ class LigaController extends GetxController {
 
   var listTeamsModel = Rxn<ListTeamsModel>();
 
-  // biar gampang dipakai di ListView
   RxList<Team> teams = <Team>[].obs;
 
-  // method hit API
   void getTeams() async {
     try {
       isLoading.value = true;
       final url = Uri.parse(
-        "https://www.thesportsdb.com/api/v1/json/123/search_all_teams.php?l=English_Premier_League",
+        "https://www.thesportsdb.com/api/v1/json/123/search_all_teams.php?l=English%20Premier%20League",
       );
 
       final response = await http.get(url);
@@ -36,7 +34,7 @@ class LigaController extends GetxController {
 
   @override
   void onInit() {
-    getTeams(); // langsung ambil data saat controller dibuat
+    getTeams(); 
     super.onInit();
   }
 }

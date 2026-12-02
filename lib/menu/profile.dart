@@ -14,37 +14,37 @@ class Profile extends StatelessWidget {
         foregroundColor: const Color.fromARGB(255, 255, 255, 255),
       ),
       body: SingleChildScrollView(
-        padding: EdgeInsets.all(16),
+        padding: const EdgeInsets.all(16),
         child: Column(
           children: [
-            SizedBox(height: 20),
+            const SizedBox(height: 20),
             Center(
               child: CustomProfilePhoto(
                 imageUrl: "https://th.bing.com/th/id/OIP.p_yVJpMf6hUETy-glD0MQQHaLG?w=132&h=180&c=7&r=0&o=7&dpr=1.3&pid=1.7&rm=3",
               ),
             ),
-            SizedBox(height: 40),
-            CustomProfileItem(
-              icon: Icons.person_outline,
-              title: "Name",
-              value: "Imtihan",
+            const SizedBox(height: 24),
+            Card(
+              child: Column(
+                children: [
+                  CustomProfileItem(
+                    icon: Icons.person_outline,
+                    title: "Nama Lengkap",
+                    value: "Imtihan",
+                  ),
+                  CustomProfileItem(
+                    icon: Icons.school_outlined,
+                    title: "Kelas / No. Absen",
+                    value: "11 PPLG 1 / 26",
+                  ),
+                  CustomProfileItem(
+                    icon: Icons.info_outline,
+                    title: "Bio",
+                    value: "Siswa yang tertarik pada pengembangan aplikasi mobile.",
+                  ),
+                ],
+              ),
             ),
-            CustomProfileItem(
-              icon: Icons.info_outline,
-              title: "About",
-              value: "Hi",
-            ),
-            CustomProfileItem(
-              icon: Icons.alternate_email,
-              title: "Reserved username",
-              value: "rmdhnPorto",
-            ),
-            CustomProfileItem(
-              icon: Icons.phone_outlined,
-              title: "Phone",
-              value: "+62 8222103538",
-            ),
-            CustomProfileItem(icon: Icons.link, title: "Link", value: "-"),
           ],
         ),
       ),

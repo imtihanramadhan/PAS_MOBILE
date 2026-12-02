@@ -9,14 +9,12 @@ class LoginController extends GetxController {
   TextEditingController txtUsername = TextEditingController();
   TextEditingController txtPassword = TextEditingController();
 
-  // Variabel reaktif untuk loading
   var isLoading = false.obs;
 
   var loginModel = Rxn<LoginModels>();
 
   // Method Login
   void login() async {
-    // Validasi input kosong
     if (txtUsername.text.toString().isEmpty ||
         txtPassword.text.toString().isEmpty) {
       Get.snackbar(
@@ -26,8 +24,7 @@ class LoginController extends GetxController {
       );
     } else {
       try {
-        isLoading.value =
-            true; // sebagai tanda di page nya muncul loading widget
+        isLoading.value = true;
         final url = Uri.parse("https://mediadwi.com/api/latihan/login");
 
         final response = await http.post(
@@ -40,16 +37,10 @@ class LoginController extends GetxController {
 
         isLoading.value = false;
         if (response.statusCode == 200) {
-          // kita ambil jsonnya message pindah tampilan ke main menu
-          // contoh json yang paling sederhana, next pertemuan json yang kompleks
           loginModel.value = loginModelsFromJson(response.body);
 
           if (loginModel.value?.status == true) {
             Get.snackbar("berhasil", loginModel.value!.message.toString());
-            // pindah ke main menu
-            // get.off karena login nya di close
-            // carilah satu free api (sport db) yang return nya adalah json array
-            // di push ke git jam 10.30
             Get.offNamed(Routes.mainMenu);
           } else {
             Get.snackbar("gagal", loginModel.value!.message.toString());
@@ -58,7 +49,6 @@ class LoginController extends GetxController {
           Get.snackbar("gagal", "cek internet connection");
         }
       } catch (e) {
-        // Tangkap error jika terjadi crash / koneksi terputus
         isLoading.value = false;
         print(e.toString());
         Get.snackbar("Error", e.toString());
